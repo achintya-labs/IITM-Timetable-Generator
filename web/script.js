@@ -698,37 +698,40 @@ function setupDarkMode() {
     const toggle = document.getElementById("darkModeToggle");
     const savedTheme = localStorage.getItem("theme");
 
-    // Apply saved preference
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark-mode");
-        toggle.checked = true;
-    } else if (savedTheme === "light") {
-        document.body.classList.add("light-mode");
-        toggle.checked = false;
-    } else {
-        // No saved preference → follow system
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        toggle.checked = prefersDark;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applyTheme(dark) {
+        document.body.classList.toggle("dark-mode", dark);
+        document.body.classList.toggle("light-mode", !dark);
+        toggle.checked = dark;
     }
 
-    toggle.addEventListener("change", () => {
-        document.body.classList.remove("dark-mode", "light-mode");
-
-        if (toggle.checked) {
-            document.body.classList.add("dark-mode");
-            localStorage.setItem("theme", "dark");
-        } else {
-            document.body.classList.add("light-mode");
-            localStorage.setItem("theme", "light");
-        }
+    // Saved preference wins; otherwise follow the system (live)
+    applyTheme(savedTheme ? savedTheme === "dark" : mq.matches);
+    mq.addEventListener("change", (e) => {
+        if (!localStorage.getItem("theme")) applyTheme(e.matches);
     });
+
+    // Single source of truth: the body class. The checkbox only mirrors it.
+    const syncToggle = () => {
+        toggle.checked = document.body.classList.contains("dark-mode");
+    };
+
+    toggle.addEventListener("change", () => {
+        applyTheme(toggle.checked);
+        localStorage.setItem("theme", toggle.checked ? "dark" : "light");
+    });
+
+    // Browsers may restore stale checkbox state on reload/back navigation
+    window.addEventListener("pageshow", syncToggle);
+    window.addEventListener("load", syncToggle);
 }
 
 
 document.addEventListener("DOMContentLoaded", async function () {
+    setupDarkMode(); // first, so a failure below can't leave theme/toggle unsynced
     load_from_cookie();
     await initializeSemesterSelector();
-    setupDarkMode();
 });
 
 document.addEventListener("keydown", (e) => {

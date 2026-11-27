@@ -449,84 +449,84 @@
     /* =====================
    DARK MODE (SYSTEM DEFAULT)
 ===================== */
-    @media (prefers-color-scheme: dark) {
-        body:not(.light-mode) {
+    @media screen {
+        body.dark-mode {
             background: #1a1a1a;
             color: #e5e5e5;
         }
 
-        body:not(.light-mode) h1,
-        body:not(.light-mode) h3 {
+        body.dark-mode h1,
+        body.dark-mode h3 {
             color: #f0f0f0;
         }
 
-        body:not(.light-mode) .form-section {
+        body.dark-mode .form-section {
             background: #252525;
             border-color: #2a2a2a;
         }
 
-        body:not(.light-mode) .form-section p {
+        body.dark-mode .form-section p {
             color: #b5b5b5;
         }
 
-        body:not(.light-mode) input,
-        body:not(.light-mode) select {
+        body.dark-mode input,
+        body.dark-mode select {
             background: #222222;
             color: #e5e5e5;
             border-color: #6b6b6b;
         }
 
-        body:not(.light-mode) input::placeholder {
+        body.dark-mode input::placeholder {
             color: #888;
         }
 
-        body:not(.light-mode) button {
+        body.dark-mode button {
             background: #3a3a3a;
             color: #e5e5e5;
             border-color: #3a3a3a;
         }
 
-        body:not(.light-mode) button:hover {
+        body.dark-mode button:hover {
             background: #2a2a2a;
         }
 
-        body:not(.light-mode) .close-btn {
+        body.dark-mode .close-btn {
             color: #777;
         }
 
-        body:not(.light-mode) .close-btn:hover {
+        body.dark-mode .close-btn:hover {
             color: #fff;
         }
 
-        body:not(.light-mode) th,
-        body:not(.light-mode) td {
+        body.dark-mode th,
+        body.dark-mode td {
             border-color: #3a3a3a;
         }
 
-        body:not(.light-mode) .yellow       { background: #a79604; color: #f0fffc; }
-        body:not(.light-mode) .orange       { background: #b76a2f; color: #fff3e0; }
-        body:not(.light-mode) .lavender     { background: #5f4a7a; color: #f3e8ff; }
-        body:not(.light-mode) .sky          { background: #2f6f85; color: #e1f5fe; }
-        body:not(.light-mode) .pink         { background: #9b6b4d; color: #fce4ec; }
-        body:not(.light-mode) .gray         { background: #4e1e1b; color: #f0f0f0; }
-        body:not(.light-mode) .lite_green   { background: #4e6a3a; color: #e8f5e9; }
-        body:not(.light-mode) .green        { background: #275822; color: #e8f5e9; }
-        body:not(.light-mode) .lite_blue    { background: #254d58; color: #e3f2fd; }
-        body:not(.light-mode) .blue         { background: #00163f; color: #e3f2fd; }
-        body:not(.light-mode) .mossgreen    { background: #5a5430; color: #f1f8e9; }
-        body:not(.light-mode) .red          { background: #8f1713; color: #ffebee; }
-        body:not(.light-mode) .sandal       { background: #4a4434; color: #efebe9; }
-        body:not(.light-mode) .lite_yellow  { background: #6b641e; color: #fffde7; }
-        body:not(.light-mode) .gray_light   { background: #2a2a2a; }
+        body.dark-mode .yellow       { background: #a79604; color: #f0fffc; }
+        body.dark-mode .orange       { background: #b76a2f; color: #fff3e0; }
+        body.dark-mode .lavender     { background: #5f4a7a; color: #f3e8ff; }
+        body.dark-mode .sky          { background: #2f6f85; color: #e1f5fe; }
+        body.dark-mode .pink         { background: #9b6b4d; color: #fce4ec; }
+        body.dark-mode .gray         { background: #4e1e1b; color: #f0f0f0; }
+        body.dark-mode .lite_green   { background: #4e6a3a; color: #e8f5e9; }
+        body.dark-mode .green        { background: #275822; color: #e8f5e9; }
+        body.dark-mode .lite_blue    { background: #254d58; color: #e3f2fd; }
+        body.dark-mode .blue         { background: #00163f; color: #e3f2fd; }
+        body.dark-mode .mossgreen    { background: #5a5430; color: #f1f8e9; }
+        body.dark-mode .red          { background: #8f1713; color: #ffebee; }
+        body.dark-mode .sandal       { background: #4a4434; color: #efebe9; }
+        body.dark-mode .lite_yellow  { background: #6b641e; color: #fffde7; }
+        body.dark-mode .gray_light   { background: #2a2a2a; }
     }
 
-    body:not(.light-mode) .semester-selector select {
+    body.dark-mode .semester-selector select {
         background: #252525;
         color: #e5e5e5;
         border-color: #2a2a2a;
     }
 
-    body:not(.light-mode) .semester-selector label {
+    body.dark-mode .semester-selector label {
         color: #e5e5e5;
     }
 
@@ -637,12 +637,12 @@
         text-decoration: underline;
     }
 
-    @media (prefers-color-scheme: dark) {
-        body:not(.light-mode) a {
+    @media screen {
+        body.dark-mode a {
             color: #90caf9;
         }
 
-        body:not(.light-mode) a:hover {
+        body.dark-mode a:hover {
             color: #bbdefb;
         }
     }
@@ -725,8 +725,8 @@ body {
 ===================== */
 
 /* SYSTEM DARK (only if user didn't force light) */
-@media (prefers-color-scheme: dark) {
-  body:not(.light-mode) {
+@media screen {
+  body.dark-mode {
     --cb-border: #666666;
     --cb-bg: #1e1e1e;
     --cb-check: #d4d4d4;
@@ -761,7 +761,7 @@ body {
 }
 
 /* Dark mode tuning */
-body:not(.light-mode) .td-muted {
+body.dark-mode .td-muted {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1);
   color: #999999;
   background-color: #292929;
