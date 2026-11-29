@@ -1,8 +1,8 @@
 const slotLayout = {
-    "Monday": ["A", "B", "C", "D", "PG", "G", "P", "H", "J", "M"],
-    "Tuesday": ["A", "B", "C", "D", "PG", "F", "Q", "H", "M", "E"],
-    "Wednesday": ["E", "B", "C", "D", "PG", "F", "R", "G", "J", "K"],
-    "Thursday": ["E", "F", "G", "A", "PG", "D", "S", "H", "L", "J"],
+    "Monday": ["A", "B", "C", "D", "PG", "G", "P", "H", "J", "M", "GM"],
+    "Tuesday": ["A", "B", "C", "D", "PG", "F", "Q", "H", "M", "E", "GT"],
+    "Wednesday": ["E", "B", "C", "D", "PG", "F", "R", "G", "J", "K", "GW"],
+    "Thursday": ["E", "F", "G", "A", "PG", "D", "S", "H", "L", "J", "GH"],
     "Friday": ["F", "G", "A", "B", "C", "PG", "T", "E", "K", "L"]
 };
 
@@ -29,6 +29,10 @@ const colorList = {
     "S": "sandal",
     "T": "sandal",
     "PG": "gray_light",
+    "GM": "lite_yellow",
+    "GT": "lite_yellow",
+    "GW": "lite_yellow",
+    "GH": "lite_yellow",
 }
 
 var slotData = {}; // { slot: { courseNo, name, venue } }
@@ -37,6 +41,7 @@ var MtechData = {}
 
 let ACADS_COURSES = {}; // Add courses after pulling from file
 let CURRENT_SEMESTER = "";
+const GN_SLOTS = ["GM", "GT", "GW", "GH"];
 
 function printTimetable() {
     captureFullTimetable((wrapper) => {
@@ -222,6 +227,10 @@ function addSlotRow(slot = "", course_num = "", course_name = "", venue = "") {
                         <option ${get_selected_slot('R')}>R</option>
                         <option ${get_selected_slot('S')}>S</option>
                         <option ${get_selected_slot('T')}>T</option>
+                        <option ${get_selected_slot('GM')}>GM</option>
+                        <option ${get_selected_slot('GT')}>GT</option>
+                        <option ${get_selected_slot('GW')}>GW</option>
+                        <option ${get_selected_slot('GH')}>GH</option>
                         <option ${get_selected_slot('PG')}>Lunch</option>
                     </select>
                     <input placeholder="Course No." class="row_course_number" value = "${course_num}">
@@ -279,6 +288,10 @@ function addOverrideRow(day = "", slot = "", course_num = "", course_name = "", 
                         <option ${get_selected_slot('R')}>R</option>
                         <option ${get_selected_slot('S')}>S</option>
                         <option ${get_selected_slot('T')}>T</option>
+                        <option ${get_selected_slot('GM')}>GM</option>
+                        <option ${get_selected_slot('GT')}>GT</option>
+                        <option ${get_selected_slot('GW')}>GW</option>
+                        <option ${get_selected_slot('GH')}>GH</option>
                         <option ${get_selected_slot('PG')}>Lunch</option>
                     </select>
                     <input placeholder="Course No." class="row_course_number" value = "${course_num}">
@@ -625,6 +638,15 @@ function generateTable() {
 
     parseInputs();
     // Generate Table
+    // GM/GT/GW/GH are shown (all together) only if any of them has a course
+    let anyGnShown = false;
+    Object.keys(slotLayout).forEach(day => {
+        slotLayout[day].forEach(slot => {
+            if (!GN_SLOTS.includes(slot)) return;
+            const d = overrideData[`${day}-${slot}`] || slotData[slot];
+            if (d && (d.courseNo || d.name || d.venue)) anyGnShown = true;
+        });
+    });
 
     Object.keys(slotLayout).forEach(day => {
         slotLayout[day].forEach(slot => {
@@ -655,6 +677,11 @@ function generateTable() {
 
 
         });
+    });
+
+    ["gn-slot-header", "Friday-GF", "Monday-GM", "Tuesday-GT", "Wednesday-GW", "Thursday-GH"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = anyGnShown ? "" : "none";
     });
 
     save_to_cookie();

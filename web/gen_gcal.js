@@ -14,7 +14,8 @@ const slotTimes = {
     "P": { start: "14:00", end: "16:45" },
     "J": { start: "17:00", end: "17:50" },
     "H": { start: "14:00", end: "15:15" },
-    "M": { start: "15:30", end: "16:45" }
+    "M": { start: "15:30", end: "16:45" },
+    "GM": { start: "18:30", end: "20:30" }
   },
   "Tuesday": {
     "B": { start: "08:00", end: "08:50" },
@@ -26,7 +27,8 @@ const slotTimes = {
     "Q": { start: "14:00", end: "16:45" },
     "F": { start: "17:00", end: "17:50" },
     "M": { start: "14:00", end: "15:15" },
-    "H": { start: "15:30", end: "16:45" }
+    "H": { start: "15:30", end: "16:45" },
+    "GT": { start: "18:30", end: "20:30" }
   },
   "Wednesday": {
     "C": { start: "08:00", end: "08:50" },
@@ -38,7 +40,8 @@ const slotTimes = {
     "R": { start: "14:00", end: "16:45" },
     "G": { start: "17:00", end: "17:50" },
     "J": { start: "14:00", end: "15:15" },
-    "K": { start: "15:30", end: "16:45" }
+    "K": { start: "15:30", end: "16:45" },
+    "GW": { start: "18:30", end: "20:30" }
   },
   "Thursday": {
     "E": { start: "08:00", end: "08:50" },
@@ -50,7 +53,8 @@ const slotTimes = {
     "S": { start: "14:00", end: "16:45" },
     "H": { start: "17:00", end: "17:50" },
     "L": { start: "14:00", end: "15:15" },
-    "J": { start: "15:30", end: "16:45" }
+    "J": { start: "15:30", end: "16:45" },
+    "GH": { start: "18:30", end: "20:30" }
   },
   "Friday": {
     "F": { start: "08:00", end: "08:50" },

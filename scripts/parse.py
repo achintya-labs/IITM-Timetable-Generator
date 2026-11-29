@@ -18,7 +18,7 @@ with open("./course_data/jan-may-27.tsv", "r") as file:
 
         if slot[-1:] == "1":
             slot = slot[:-1]
-        if slot not in ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T"]:
+        if slot not in ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "GM", "GT", "GW", "GH"]:
             slot = ""
 
         if course_num in data_dict:
