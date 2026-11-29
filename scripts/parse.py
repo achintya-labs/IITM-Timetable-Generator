@@ -22,8 +22,6 @@ with open("./course_data/jan-may-27.tsv", "r") as file:
             slot = ""
 
         if course_num in data_dict:
-            # if data_dict[course_num]["name"] !=  name:
-            #     data_dict[course_num]["name"] = ""
             if data_dict[course_num]["slot"] !=  slot:
                 data_dict[course_num]["slot"] = ""
             if data_dict[course_num]["venue"] !=  venue:

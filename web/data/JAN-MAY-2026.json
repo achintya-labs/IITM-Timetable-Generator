@@ -2416,7 +2416,7 @@
   },
   "GN5002": {
     "name": "Discovering Creativity",
-    "slot": "",
+    "slot": "GM",
     "venue": "CRC305"
   },
   "GN5004": {
@@ -2431,7 +2431,7 @@
   },
   "GN5007": {
     "name": "Becoming an effective corporate leader through Indian Knowledge Systems",
-    "slot": "",
+    "slot": "GW",
     "venue": "CRC304"
   },
   "GN6001": {
@@ -2821,7 +2821,7 @@
   },
   "ID5060": {
     "name": "First Principles tools in Engineering",
-    "slot": "",
+    "slot": "GT",
     "venue": "CRC305"
   },
   "ID5070": {
@@ -2866,7 +2866,7 @@
   },
   "ID5200": {
     "name": "Introduction of Biomimicry",
-    "slot": "",
+    "slot": "GM",
     "venue": "CRC304"
   },
   "ID5201": {

@@ -2331,7 +2331,7 @@
   },
   "GN5002": {
     "name": "Discovering Creativity",
-    "slot": "",
+    "slot": "GM",
     "venue": "CRC 305"
   },
   "GN5004": {
@@ -2361,7 +2361,7 @@
   },
   "GN6101": {
     "name": "Strategies for Professional growth - Getting ready for a corporate life",
-    "slot": "",
+    "slot": "GW",
     "venue": "CRC 305"
   },
   "GN6106": {
@@ -2681,7 +2681,7 @@
   },
   "ID1301": {
     "name": "Recreation Course-I",
-    "slot": "",
+    "slot": "GM",
     "venue": "SAC"
   },
   "ID3100": {
@@ -2711,7 +2711,7 @@
   },
   "ID5060": {
     "name": "First Principles tools in Engineering",
-    "slot": "",
+    "slot": "GT",
     "venue": "CRC 305"
   },
   "ID5080": {
@@ -2731,7 +2731,7 @@
   },
   "ID5200": {
     "name": "Introduction of Biomimicry",
-    "slot": "",
+    "slot": "GM",
     "venue": "CRC 304"
   },
   "ID5390": {

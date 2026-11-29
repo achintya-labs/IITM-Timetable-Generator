@@ -2361,7 +2361,7 @@
   },
   "GN5002": {
     "name": "Discovering Creativity",
-    "slot": "",
+    "slot": "GM",
     "venue": "CRC 305"
   },
   "GN5004": {
@@ -2406,7 +2406,7 @@
   },
   "GN6101": {
     "name": "Strategies for Professional growth - Getting ready for a corporate life",
-    "slot": "",
+    "slot": "GW",
     "venue": "CRC 305"
   },
   "GN6106": {
@@ -2416,7 +2416,7 @@
   },
   "GN6107": {
     "name": "Cross Cultural Understanding",
-    "slot": "",
+    "slot": "GT",
     "venue": "CRC 305"
   },
   "GN6109": {
@@ -2721,7 +2721,7 @@
   },
   "ID1302": {
     "name": "Recreation Course-II",
-    "slot": "",
+    "slot": "GM",
     "venue": "NA"
   },
   "ID1337": {
@@ -2806,7 +2806,7 @@
   },
   "ID5200": {
     "name": "Introduction of Biomimicry",
-    "slot": "",
+    "slot": "GM",
     "venue": "CRC 304"
   },
   "ID5201": {
