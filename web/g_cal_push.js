@@ -7,7 +7,7 @@ const SCOPES = "https://www.googleapis.com/auth/calendar";
 // CONFIG
 // -------------------------------
 let gapiReady = false;
-let token = null;
+let token = null; // last sign-in, shared with gdrive_save.js; memory only
 /* ===========================================
    MAIN ENTRY
 =========================================== */
@@ -26,6 +26,7 @@ async function importICS(icsText) {
   }
   catch (err) {
     console.error(err);
+    token = null; // sign in afresh next time, in case the token was the problem
     return false
   }
 }
@@ -51,20 +52,26 @@ function loadGapi() {
    AUTH
 =========================================== */
 
-async function authenticate(scope = SCOPES, prompt) {
-  return new Promise((resolve, reject) => {
-    const client = google.accounts.oauth2.initTokenClient({
-      client_id: CLIENT_ID,
-      scope,
-      callback: (resp) => {
-        if (resp.error) return reject(resp);
-        gapi.client.setToken({ access_token: resp.access_token });
-        resolve(resp);
-      }
-    });
+// Reuses the current token if it is still valid and covers the scope;
+// otherwise asks Google for one, which prompts only for what isn't granted yet
+async function authenticate(scope = SCOPES) {
+  if (!token || Date.now() >= token.expiresAt || !token.scope.split(" ").includes(scope)) {
+    token = await new Promise((resolve, reject) => {
+      const client = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope,
+        callback: (resp) => {
+          if (resp.error) return reject(resp);
+          // renew a minute early
+          resolve({ ...resp, expiresAt: Date.now() + (resp.expires_in - 60) * 1000 });
+        }
+      });
 
-    client.requestAccessToken(prompt === undefined ? {} : { prompt });
-  });
+      client.requestAccessToken({ prompt: "" });
+    });
+  }
+
+  gapi.client.setToken({ access_token: token.access_token });
 }
 
 /* ===========================================
