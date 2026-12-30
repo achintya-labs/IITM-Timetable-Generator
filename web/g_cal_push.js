@@ -51,7 +51,7 @@ function loadGapi() {
    AUTH
 =========================================== */
 
-async function authenticate(scope = SCOPES) {
+async function authenticate(scope = SCOPES, prompt) {
   return new Promise((resolve, reject) => {
     const client = google.accounts.oauth2.initTokenClient({
       client_id: CLIENT_ID,
@@ -59,11 +59,11 @@ async function authenticate(scope = SCOPES) {
       callback: (resp) => {
         if (resp.error) return reject(resp);
         gapi.client.setToken({ access_token: resp.access_token });
-        resolve();
+        resolve(resp);
       }
     });
 
-    client.requestAccessToken();
+    client.requestAccessToken(prompt === undefined ? {} : { prompt });
   });
 }
 

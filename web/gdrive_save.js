@@ -8,9 +8,23 @@ function setDriveStatus(text) {
   document.getElementById("gdrive_mesg").innerHTML = `<b>Status:</b> ${text} <br><br>`;
 }
 
+// Kept in memory only, so a page reload forgets it
+let driveToken = null;
+
 async function connectDrive() {
   await loadGapi();
-  await authenticate(DRIVE_SCOPE);
+
+  if (!driveToken || Date.now() >= driveToken.expiresAt) {
+    // prompt "" asks for consent only the first time
+    const resp = await authenticate(DRIVE_SCOPE, "");
+    driveToken = {
+      access_token: resp.access_token,
+      expiresAt: Date.now() + (resp.expires_in - 60) * 1000 // renew a minute early
+    };
+  }
+
+  // Calendar import may have replaced the client's token
+  gapi.client.setToken({ access_token: driveToken.access_token });
 }
 
 // Id of the existing save file, or undefined if there is none
@@ -48,6 +62,7 @@ async function save_to_gdrive() {
   }
   catch (err) {
     console.error(err);
+    driveToken = null; // sign in afresh next time, in case the token was the problem
     setDriveStatus("Failed to save!");
   }
 }
@@ -76,6 +91,7 @@ async function load_from_gdrive() {
   }
   catch (err) {
     console.error(err);
+    driveToken = null; // sign in afresh next time, in case the token was the problem
     setDriveStatus("Failed to load!");
   }
 }
