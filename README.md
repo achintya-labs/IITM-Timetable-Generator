@@ -19,7 +19,7 @@ The project is hosted live at [tt.mathiitm.com](https://tt.mathiitm.com). The co
 - **Direct Google Calendar Sync**: Integrates with Google Identity Services and Google Calendar API to directly push recurring course events into `@smail.iitm.ac.in` Google Calendars.
 - **Export to `.ics`**: Generate standard iCalendar (`.ics`) files with weekly recurring rules (`RRULE`) compatible with Apple Calendar, Outlook, and Google Calendar.
 - **High-Res Export & PDF Print**: Download your visual timetable grid as a PNG image or print/save as an A4 landscape PDF.
-- **Save & Restore Progress**: Export your custom timetable setup to `timetable_save.json` or reload previously saved sessions from file or browser cookies.
+- **Save & Restore Progress**: Export your custom timetable setup to `timetable_save.json` or reload previously saved sessions from file or the browser's local storage.
 - **Dark & Light Mode**: Built-in dark mode toggle with automatic system theme detection.
 - **Classic Theme Option**: An optional classic styling theme is available for users who prefer it by appending `?style=classic` to the URL.
 
