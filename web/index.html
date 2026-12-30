@@ -61,9 +61,9 @@
       using the course number.</p>
     <div id="slotInputs">
     </div>
-    <button onclick="addSlotRow()">+ Add Slot</button>
-    <button onclick="clearSlotRows()">Clear Slots</button>
-    <button onclick="populateData()">Populate</button>
+    <button onclick="addSlotRow(); generateTable()">+ Add Slot</button>
+    <button onclick="clearSlotRows(); generateTable()">Clear Slots</button>
+    <button onclick="populateData(); generateTable()">Populate</button>
   </div>
 
   <!-- Override Section -->
@@ -73,8 +73,8 @@
     <p> <i>Tip: Leave the fields blank to delete the particular day-slot.</i></p>
     <div id="overrideInputs">
     </div>
-    <button onclick="addOverrideRow()">+ Add Override</button>
-    <button onclick="clearOverrideRows()">Clear Overrides</button>
+    <button onclick="addOverrideRow(); generateTable()">+ Add Override</button>
+    <button onclick="clearOverrideRows(); generateTable()">Clear Overrides</button>
   </div>
 
   <!-- Load Data Section -->
@@ -131,7 +131,6 @@
   <!-- Display Timetable -->
   <br>
   <div style="">
-    <button class="no-print" onclick="generateTable()">Generate Timetable</button>
     <button class="no-print print-btn" onclick="printTimetable()">Print PDF</button>
     <button class="no-print print-btn" onclick="download_tt()">Download Image</button>
 

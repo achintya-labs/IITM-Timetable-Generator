@@ -197,6 +197,20 @@ function download_tt() {
 }
 
 
+const ROW_CHECKBOX = `<input type="checkbox" class="resp_checkbox row_enabled" aria-label="Include in timetable" checked>`;
+
+// Set as properties, so quotes in the text are kept
+function fillRow(div, course_num, course_name, venue) {
+    div.querySelector(".row_course_number").value = course_num;
+    div.querySelector(".row_course_name").value = course_name;
+    div.querySelector(".row_venue").value = venue;
+}
+
+function removeRow(closeButton) {
+    closeButton.parentElement.remove();
+    generateTable();
+}
+
 function addSlotRow(slot = "", course_num = "", course_name = "", venue = "") {
     const container = document.getElementById("slotInputs");
     const div = document.createElement("div");
@@ -207,7 +221,7 @@ function addSlotRow(slot = "", course_num = "", course_name = "", venue = "") {
         return "";
     }
     div.className = "form-row";
-    div.innerHTML = `<span class="tt-data">
+    div.innerHTML = `${ROW_CHECKBOX}<span class="tt-data">
                     <select class="row_slot">
                         <option ${get_selected_slot('')}>Slot</option>
                         <option ${get_selected_slot('A')}>A</option>
@@ -233,11 +247,12 @@ function addSlotRow(slot = "", course_num = "", course_name = "", venue = "") {
                         <option ${get_selected_slot('GH')}>GH</option>
                         <option ${get_selected_slot('PG')}>Lunch</option>
                     </select>
-                    <input placeholder="Course No." class="row_course_number" value = "${course_num}">
-                    <input placeholder="Course Name" class="row_course_name" value = "${course_name}">
-                    <input placeholder="Venue" class="row_venue"  value = "${venue}">
+                    <input placeholder="Course No." class="row_course_number">
+                    <input placeholder="Course Name" class="row_course_name">
+                    <input placeholder="Venue" class="row_venue">
                     </span>
-                    <span class="close-btn" value="" onclick="this.parentElement.remove()">×</span>`;
+                    <span class="close-btn" value="" onclick="removeRow(this)">×</span>`;
+    fillRow(div, course_num, course_name, venue);
     container.appendChild(div);
 
 }
@@ -260,7 +275,7 @@ function addOverrideRow(day = "", slot = "", course_num = "", course_name = "", 
 
     console.log(day);
     div.className = "form-row";
-    div.innerHTML = ` <span class="tt-data">
+    div.innerHTML = `${ROW_CHECKBOX}<span class="tt-data">
                     <select class="row_day">
                         <option ${get_selected_day('')} disabled>Day</option>
                         <option ${get_selected_day('Monday')}>Monday</option>
@@ -294,11 +309,12 @@ function addOverrideRow(day = "", slot = "", course_num = "", course_name = "", 
                         <option ${get_selected_slot('GH')}>GH</option>
                         <option ${get_selected_slot('PG')}>Lunch</option>
                     </select>
-                    <input placeholder="Course No." class="row_course_number" value = "${course_num}">
-                    <input placeholder="Course Name" class="row_course_name" value = "${course_name}">
-                    <input placeholder="Venue" class="row_venue"  value = "${venue}">
+                    <input placeholder="Course No." class="row_course_number">
+                    <input placeholder="Course Name" class="row_course_name">
+                    <input placeholder="Venue" class="row_venue">
                     </span>
-                    <span class="close-btn" value="" onclick="this.parentElement.remove()">×</span>`;
+                    <span class="close-btn" value="" onclick="removeRow(this)">×</span>`;
+    fillRow(div, course_num, course_name, venue);
     container.appendChild(div);
 
 }
@@ -368,6 +384,7 @@ function parseInputs() {
     slotData = {}
     overrideData = {}
     document.querySelectorAll("#slotInputs .tt-data").forEach(row => {
+        if (!row.parentElement.querySelector(".row_enabled").checked) return;
         var [slot, courseNo, name, venue] = Array.from(row.children).map(el => el.value.trim());
         if (slot == "Lunch") {
             slot = "PG";
@@ -379,6 +396,7 @@ function parseInputs() {
 
     // Parse Overrides
     document.querySelectorAll("#overrideInputs .tt-data").forEach(row => {
+        if (!row.parentElement.querySelector(".row_enabled").checked) return;
         const [daySel, slot, courseNo, name, venue] = Array.from(row.children);
         const day = daySel.value;
         var slotVal = slot.value.trim();
@@ -435,8 +453,8 @@ async function initializeSemesterSelector() {
         ACADS_COURSES = await fetch_courses_json(CURRENT_SEMESTER);
         const [startDateString, endDateString] = await fetch_startenddate_json(CURRENT_SEMESTER);
 
-        STARTDATE = Date(startDateString);
-        ENDDATE = Date(endDateString);
+        STARTDATE = startDateString;
+        ENDDATE = endDateString;
     });
 }
 
@@ -568,7 +586,7 @@ function process_saved_data(jsondata) {
     data = JSON.parse(jsondata);
     slotData = data.slotData;
     overrideData = data.overrideData;
-    MtechData = data.MtechData;
+    MtechData = data.MtechData || {}; // saves older than the lunch switch lack it
 
     Object.keys(slotData).forEach(slot => {
         addSlotRow(slot, slotData[slot].courseNo, slotData[slot].name, slotData[slot].venue);
@@ -603,16 +621,8 @@ function save_data() {
 }
 
 
-function save_to_cookie() {
-    jsondata = save_data();
-    // Build the expiration date string:
-    var expiration_date = new Date();
-    var cookie_string = '';
-    expiration_date.setFullYear(expiration_date.getFullYear() + 1);
-    // Build the set-cookie string:
-    cookie_string = "save_data=" + jsondata + "; path=/; expires=" + expiration_date.toUTCString();
-    // Create or update the cookie:
-    document.cookie = cookie_string;
+function save_to_storage() {
+    localStorage.setItem("timetableData", save_data());
 }
 
 function RunMtechCheck(key) {
@@ -684,7 +694,7 @@ function generateTable() {
         if (el) el.style.display = anyGnShown ? "" : "none";
     });
 
-    save_to_cookie();
+    save_to_storage();
 
 }
 
@@ -706,19 +716,41 @@ function clear_tables() {
     clearOverrideRows();
 }
 
-function load_from_cookie() {
-    cookies = document.cookie.split(";");
+// Moves the save cookie written by earlier versions into localStorage, then deletes it
+function migrate_cookie() {
+    const cookie = document.cookie.split(";").map(c => c.trim()).find(c => c.startsWith("save_data="));
+    if (!cookie) return;
 
-    if (cookies.length == 0) {
-        return;
-    }
-
-    for (let i = 0; i < cookies.length; i++) {
-        let cookie = cookies[i].replace(/^\s+|\s+$/g, "");
-        if (cookie.slice(0, 9) == "save_data") {
-            process_saved_data((cookie).slice(10));
+    if (!localStorage.getItem("timetableData")) {
+        const saved = cookie.slice("save_data=".length);
+        try {
+            JSON.parse(saved);
+        } catch (error) {
+            console.error("Old save cookie is unreadable, leaving it in place:", error);
+            return;
         }
+        localStorage.setItem("timetableData", saved);
     }
+
+    document.cookie = "save_data=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+}
+
+function load_from_storage() {
+    migrate_cookie();
+
+    const saved = localStorage.getItem("timetableData");
+    if (saved) {
+        process_saved_data(saved);
+    }
+}
+
+// Typing, dropdowns and checkboxes redraw the timetable straight away
+function setupLiveUpdates() {
+    ["slotInputs", "overrideInputs", "use_mtech_slot"].forEach(id => {
+        const container = document.getElementById(id);
+        container.addEventListener("input", generateTable);
+        container.addEventListener("change", generateTable);
+    });
 }
 
 function setupDarkMode() {
@@ -757,7 +789,8 @@ function setupDarkMode() {
 
 document.addEventListener("DOMContentLoaded", async function () {
     setupDarkMode(); // first, so a failure below can't leave theme/toggle unsynced
-    load_from_cookie();
+    setupLiveUpdates();
+    load_from_storage();
     await initializeSemesterSelector();
 });
 
