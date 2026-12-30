@@ -11,6 +11,7 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://apis.google.com/js/api.js"></script>
   <script src="g_cal_push.js"></script>
+  <script src="gdrive_save.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oxanium:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -82,9 +83,16 @@
     <h3 style="margin-bottom: 1px;">Save/Load previously generated data</h3>
     <p>You may save your current calendar or load a previously saved calendar.</p>
     <p><i>Warning: Making modifications to the downloaded file might lead to unpredictable results!</i></p>
+
     <button onclick="download_data()">Save Data</button>
     <button onclick="upload_saved_data_file()">Load Data</button>
     <input id='upload_cal_save' type='file' hidden />
+    <br><br>
+
+    <p>Save/Load from Google Drive (<b>experimental</b>)</p>
+    <div id="gdrive_mesg"></div>
+    <button onclick="save_to_gdrive()">Save to Drive</button>
+    <button onclick="load_from_gdrive()">Load from Drive</button>
   </div>
 
   <div class="form-section no-print">
